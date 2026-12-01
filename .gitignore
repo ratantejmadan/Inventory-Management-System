@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Local database (created on first run)
+*.sqlite
+instance/
+
+# Editor / OS
+.idea/
+.vscode/
+.DS_Store
+
+.env

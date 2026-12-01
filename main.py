@@ -1,3 +1,5 @@
+import os
+
 from flask import Flask
 from flask import redirect, render_template, url_for, flash
 from flask import request
@@ -6,7 +8,7 @@ import product
 import warehouse
 
 app = Flask(__name__)
-app.config['SECRET_KEY'] = 'red_hot_chili_peppers'
+app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'dev-only-change-me')
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///db.sqlite'
 db = SQLAlchemy(app)
 
@@ -478,4 +480,6 @@ def deleteProduct(object_key):
 
 
 if __name__ == '__main__':
+    with app.app_context():
+        db.create_all()  # Creates db.sqlite on first run
     app.run()
